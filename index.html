@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and explore GitHub user profiles with their top repositories in a clean, modern interface.">
+  <meta name="theme-color" content="#2563eb">
+  <title>GitHub User Finder</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://api.github.com">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>GitHub User Finder</h1>
+      <p class="tagline">Discover GitHub profiles and explore top repositories instantly</p>
+    </header>
+
+    <form id="searchForm" class="search" role="search">
+      <label for="username" class="visually-hidden">GitHub username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Enter username (e.g., torvalds, gaearon)"
+        required
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="GitHub username"
+      >
+      <button type="submit" id="searchButton" aria-live="polite" class="btn-icon">
+        
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+        <span>Search</span>
+      </button>
+    </form>
+
+    <div id="loading" class="loading hidden" role="status" aria-live="polite">
+      <span>Loading user data...</span>
+    </div>
+
+    <div id="error" class="error hidden" role="alert" aria-atomic="true"></div>
+
+    <section id="profile" class="profile hidden" aria-live="polite" aria-atomic="false">
+      <div class="profile-top">
+        <img id="avatar" class="avatar" src="" alt="" loading="lazy">
+        <div class="profile-meta">
+          <h2 id="name"></h2>
+          <p id="bio"></p>
+          <div class="info">
+            <p><strong>Location:</strong> <span id="location">Not specified</span></p>
+            <p><strong>Repositories:</strong> <span id="public_repos">0</span></p>
+            <p><strong>Followers:</strong> <span id="followers">0</span></p>
+            <p><strong>Following:</strong> <span id="following">0</span></p>
+          </div>
+          <nav class="links" aria-label="Profile actions">
+            <a id="profileLink" href="" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a id="followBtn" class="ghost" href="" target="_blank" rel="noopener noreferrer">Follow</a>
+          </nav>
+        </div>
+      </div>
+
+      <div id="repos" class="repos">
+        <h3>Top Repositories</h3>
+        <div id="reposList" class="repos-list" role="list"></div>
+      </div>
+    </section>
+
+    <footer class="note">
+      <p>Powered by GitHub API • Fast, accessible, and privacy-friendly</p>
+    </footer>
+  </div>
+
+  <script src="github.js"></script>
+</body>
+</html>
